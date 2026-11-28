@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KASU DIGITAL | Aprende. Cria. Cresce. Vende.</title>
+    <meta name="description" content="Plataforma digital de apresentação, venda de produtos digitais, cursos e formação em marketing digital, tráfego pago e empreendedorismo em Moçambique.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        kasu: {
+                            dark: '#070B12',
+                            card: '#0E1522',
+                            border: '#1E293B',
+                            emerald: '#10B981',
+                            emeraldDark: '#059669',
+                            gold: '#D4AF37',
+                            goldLight: '#FDE68A'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #070B12;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+
+        /* Glassmorphism & Premium Gradients */
+        .glass-nav {
+            background: rgba(7, 11, 18, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(14, 21, 34, 0.9), rgba(10, 15, 26, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.15);
+        }
+
+        .gold-accent-border {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.18) 0%, rgba(212, 175, 55, 0.05) 35%, rgba(7, 11, 18, 0) 70%);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-emerald:hover {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .btn-gold-outline {
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #FDE68A;
+            background: rgba(212, 175, 55, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold-outline:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+
+        /* Fade in animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-kasu-emerald selection:text-white">
+
+    <!-- ==================== NOTIFICATION TOAST ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-kasu-emerald to-emerald-800 flex items-center justify-center shadow-lg shadow-emerald-900/30 border border-emerald-400/30">
+                        <span class="font-display font-extrabold text-white text-xl tracking-tighter">K</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-wider text-white group-hover:text-kasu-emerald transition-colors">KASU DIGITAL</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-kasu-gold font-medium">Aprende. Cria. Cresce. Vende.</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#inicio" class="hover:text-kasu-emerald transition-colors">Início</a>
+                    <a href="#ensinamos" class="hover:text-kasu-emerald transition-colors">Formação</a>
+                    <a href="#servicos" class="hover:text-kasu-emerald transition-colors">Serviços</a>
+                    <a href="#cursos" class="hover:text-kasu-emerald transition-colors">Cursos</a>
+                    <a href="#loja" class="hover:text-kasu-emerald transition-colors">Produtos Digitais</a>
+                    <a href="#sobre" class="hover:text-kasu-emerald transition-colors">Sobre</a>
+                    <a href="#contacto" class="hover:text-kasu-emerald transition-colors">Contacto</a>
+                </nav>
+
+                <!-- CTA & Admin Trigger -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openAdminModal()" title="Área Administrativa" class="p-2.5 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-400 hover:text-kasu-gold border border-slate-700/70 transition-all">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </button>
+                    <a href="#loja" class="btn-emerald px-5 py-2.5 rounded-xl font-semibold text-sm text-white flex items-center gap-2 shadow-lg">
+                        <span>Começar Agora</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button onclick="openAdminModal()" class="p-2.5 rounded-xl bg-slate-800/80 text-slate-300 border border-slate-700">
+                        <i data-lucide="lock" class="w-5 h-5 text-kasu-gold"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2.5 rounded-xl bg-slate-800/80 text-white border border-slate-700">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-kasu-card border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-kasu-emerald">Início</a>
+            <a href="#ensinamos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-kasu-emerald">O Que Ensinamos</a>
+            <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-kasu-emerald">Serviços</a>
+            <a href="#cursos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-kasu-emerald">Cursos e Formações</a>
+            <a href="#loja" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-kasu-emerald">Produtos Digitais & E-books</a>
+            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-kasu-emerald">Sobre Nós</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-kasu-emerald">Contacto</a>
+            <div class="pt-3">
+                <a href="#loja" class="mobile-link btn-emerald w-full py-3.5 rounded-xl font-semibold text-center text-white block">Começar Agora</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-glow overflow-hidden">
+        <!-- Decorative Grid -->
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] [mask-image:linear-gradient(to_bottom,white,transparent)] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-kasu-emerald text-xs sm:text-sm font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-kasu-emerald animate-ping"></span>
+                        <span>KASU DIGITAL — Educação, Estratégia & Negócios Online</span>
+                    </div>
+
+                    <h1 id="hero-title" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.12] tracking-tight">
+                        Transforma as tuas ideias em <span class="text-transparent bg-clip-text bg-gradient-to-r from-kasu-emerald via-emerald-300 to-kasu-gold">oportunidades digitais.</span>
+                    </h1>
+
+                    <p id="hero-subtitle" class="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Aprende marketing digital, cria conteúdos estratégicos, atrai clientes e constrói o teu próprio negócio na internet, mesmo começando do zero.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#servicos" class="btn-emerald w-full sm:w-auto px-7 py-4 rounded-xl font-bold text-white text-base flex items-center justify-center gap-2 shadow-xl">
+                            <span>Explorar os nossos serviços</span>
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#cursos" class="btn-gold-outline w-full sm:w-auto px-7 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2">
+                            <span>Aprender e crescer</span>
+                            <i data-lucide="graduation-cap" class="w-5 h-5 text-kasu-gold"></i>
+                        </a>
+                    </div>
+
+                    <!-- Authentic Trust Indicators (No fake stats) -->
+                    <div class="pt-6 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-4 text-left">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-kasu-emerald shrink-0">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-300 font-medium">Metodologia Prática e Direta</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-kasu-gold shrink-0">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-300 font-medium">Foco no Mercado Digital</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 col-span-2 sm:col-span-1">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-kasu-emerald shrink-0">
+                                <i data-lucide="layers" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-300 font-medium">Materiais & Guias Estruturados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-700/70 shadow-2xl bg-kasu-card p-2 animate-float">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/0E1522/10B981?text=KASU+DIGITAL'"
+                             alt="Estratégia de Marketing Digital e Negócios Online" 
+                             class="rounded-xl w-full h-72 sm:h-80 object-cover opacity-90">
+                        
+                        <!-- Floating UI Badge 1 -->
+                        <div class="mt-3 p-4 rounded-xl bg-slate-900/95 border border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-kasu-emerald/20 text-kasu-emerald flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">Ecossistema Digital</p>
+                                    <p class="text-sm font-bold text-white">Aprende • Cria • Cresce • Vende</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-kasu-gold/15 text-kasu-gold border border-kasu-gold/30">KASU</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. DESTAQUES DA KASU DIGITAL ==================== -->
+    <section id="destaques" class="py-12 border-y border-slate-800/70 bg-slate-950/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-kasu-gold">Em Destaque</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Novidades & Recomendações KASU Digital</h2>
+                </div>
+                <a href="#loja" class="text-sm font-semibold text-kasu-emerald hover:text-emerald-300 flex items-center gap-1.5">
+                    <span>Explorar catálogo completo</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+            <div id="highlights-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Dynamically populated via JS / Firestore -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. O QUE ENSINAMOS ==================== -->
+    <section id="ensinamos" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-kasu-emerald">Pilares de Conhecimento</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">O Que Ensinamos na KASU Digital</h2>
+                <p class="text-slate-400 mt-4 text-base sm:text-lg">
+                    Domina as competências mais procuradas da economia digital com formação estruturada para aplicar na prática.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- A. Marketing Digital -->
+                <div class="glass-card rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-kasu-emerald mb-5">
+                        <i data-lucide="megaphone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Marketing Digital</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Aprende a utilizar estratégias digitais para promover marcas, produtos e serviços, alcançar pessoas e criar oportunidades de negócio.
+                    </p>
+                </div>
+
+                <!-- B. Tráfego Pago -->
+                <div class="glass-card rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-kasu-gold mb-5">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Tráfego Pago</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Aprende os fundamentos dos anúncios, campanhas, segmentação de públicos, orçamento, criativos e análise de resultados.
+                    </p>
+                </div>
+
+                <!-- C. Tráfego Orgânico -->
+                <div class="glass-card rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-kasu-emerald mb-5">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Tráfego Orgânico</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Descobre como crescer nas redes sociais através de conteúdos estratégicos, consistência, posicionamento e técnicas de alcance orgânico.
+                    </p>
+                </div>
+
+                <!-- D. Criação de Conteúdo -->
+                <div class="glass-card rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-kasu-gold mb-5">
+                        <i data-lucide="video" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Criação de Conteúdo</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Aprende a criar vídeos, publicações, anúncios, textos persuasivos e conteúdos capazes de chamar a atenção do público.
+                    </p>
+                </div>
+
+                <!-- E. Copywriting e Vendas -->
+                <div class="glass-card rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-kasu-emerald mb-5">
+                        <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Copywriting e Vendas</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Aprende a escrever mensagens que despertam interesse, apresentam valor e ajudam a transformar visitantes em potenciais clientes.
+                    </p>
+                </div>
+
+                <!-- F. Negócios Online -->
+                <div class="glass-card rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-kasu-gold mb-5">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Negócios Online</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Aprende a criar, estruturar e promover pequenos negócios digitais, produtos online, serviços e fontes de rendimento.
+                    </p>
+                </div>
+
+                <!-- G. Inteligência Artificial -->
+                <div class="glass-card rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-kasu-emerald mb-5">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Inteligência Artificial</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Aprende a utilizar ferramentas de IA para criar conteúdos, desenvolver ideias, produzir materiais, planear campanhas e facilitar tarefas.
+                    </p>
+                </div>
+
+                <!-- H. Estratégias de Vendas -->
+                <div class="glass-card rounded-2xl p-6 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-kasu-gold mb-5">
+                        <i data-lucide="handshake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Estratégias de Vendas</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Aprende técnicas de atendimento, divulgação, construção de confiança, apresentação de ofertas e acompanhamento de clientes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. NOSSOS SERVIÇOS ==================== -->
+    <section id="servicos" class="py-20 lg:py-28 bg-slate-950/60 border-y border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-kasu-gold">Soluções Profissionais</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Nossos Serviços Digitais</h2>
+                    <p class="text-slate-400 mt-3 text-base sm:text-lg">
+                        Apoiamos empreendedores, marcas e negócios a estruturarem a sua presença digital com estratégia e profissionalismo.
+                    </p>
+                </div>
+                <div class="text-sm text-slate-400 flex items-center gap-2 bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-800">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-kasu-emerald"></i>
+                    <span>Atendimento direto via WhatsApp</span>
+                </div>
+            </div>
+
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically from state/Firestore -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. CURSOS E FORMAÇÕES ==================== -->
+    <section id="cursos" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-kasu-emerald">Academia KASU</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Cursos e Formações</h2>
+                <p class="text-slate-400 mt-4 text-base sm:text-lg">
+                    Programas de capacitação desenhados para guiar-te passo a passo no marketing, vendas e negócios online.
+                </p>
+            </div>
+
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated dynamically from state/Firestore -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5 & 6. LOJA DE PRODUTOS DIGITAIS & BIBLIOTECA DE E-BOOKS ==================== -->
+    <section id="loja" class="py-20 lg:py-28 bg-slate-950/60 border-y border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-kasu-gold">Vitrine & Biblioteca Digital</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Produtos Digitais & E-books</h2>
+                    <p class="text-slate-400 mt-3 text-base sm:text-lg max-w-2xl">
+                        Acede a e-books, guias práticos, templates, packs de prompts e planos estratégicos prontos para acelerar os teus resultados.
+                    </p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full lg:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="product-search" placeholder="Pesquisar e-book, guia, template..." 
+                           class="w-full pl-11 pr-4 py-3 rounded-xl bg-kasu-card border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-kasu-emerald transition-colors">
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Products & E-books Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. COMO FUNCIONA (4 PASSOS) ==================== -->
+    <section class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-kasu-emerald">Jornada de Evolução</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Como Funciona a KASU Digital</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Passo 1 -->
+                <div class="glass-card rounded-2xl p-6 relative reveal">
+                    <span class="font-display font-extrabold text-4xl text-emerald-500/20 absolute top-4 right-5">01</span>
+                    <div class="w-11 h-11 rounded-xl bg-kasu-emerald/15 text-kasu-emerald flex items-center justify-center font-bold mb-4">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">PASSO 1 — DESCOBRE</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Explora os nossos serviços, conteúdos, cursos e produtos digitais pensados para o mercado atual.
+                    </p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="glass-card rounded-2xl p-6 relative reveal">
+                    <span class="font-display font-extrabold text-4xl text-amber-500/20 absolute top-4 right-5">02</span>
+                    <div class="w-11 h-11 rounded-xl bg-kasu-gold/15 text-kasu-gold flex items-center justify-center font-bold mb-4">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">PASSO 2 — APRENDE</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Escolhe os materiais ou formações que correspondem aos teus objetivos e nível de experiência.
+                    </p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="glass-card rounded-2xl p-6 relative reveal">
+                    <span class="font-display font-extrabold text-4xl text-emerald-500/20 absolute top-4 right-5">03</span>
+                    <div class="w-11 h-11 rounded-xl bg-kasu-emerald/15 text-kasu-emerald flex items-center justify-center font-bold mb-4">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">PASSO 3 — APLICA</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Utiliza o conhecimento, pratica no dia a dia e desenvolve as tuas habilidades digitais.
+                    </p>
+                </div>
+
+                <!-- Passo 4 -->
+                <div class="glass-card rounded-2xl p-6 relative reveal">
+                    <span class="font-display font-extrabold text-4xl text-amber-500/20 absolute top-4 right-5">04</span>
+                    <div class="w-11 h-11 rounded-xl bg-kasu-gold/15 text-kasu-gold flex items-center justify-center font-bold mb-4">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">PASSO 4 — CRESCE</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Constrói a tua presença digital, melhora as tuas estratégias e procura novas oportunidades.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. POR QUE ESCOLHER A KASU DIGITAL (SOBRE) ==================== -->
+    <section id="sobre" class="py-20 lg:py-28 bg-slate-950/60 border-y border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/0E1522/D4AF37?text=Missao+KASU+Digital'"
+                             alt="Equipa e Visão KASU Digital" 
+                             class="w-full h-80 sm:h-96 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-kasu-dark via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-slate-900/90 backdrop-blur border border-slate-700/70">
+                            <p class="text-kasu-gold font-display font-bold text-sm">KASU DIGITAL</p>
+                            <p class="text-white text-xs mt-0.5">Capacitação digital acessível, estruturada e orientada para resultados.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-kasu-emerald">Nossa Identidade & Missão</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Por Que Escolher a KASU Digital?</h2>
+                    
+                    <p id="about-mission-text" class="text-slate-300 text-base sm:text-lg leading-relaxed border-l-4 border-kasu-emerald pl-4 bg-emerald-950/20 py-3 pr-4 rounded-r-xl">
+                        "Na KASU Digital, acreditamos que o conhecimento digital pode abrir portas. A nossa missão é ajudar pessoas a compreender o marketing, desenvolver habilidades, criar oportunidades e dar os primeiros passos no mundo dos negócios digitais."
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-kasu-card border border-slate-800">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-kasu-emerald shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-200">Conteúdos práticos</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-kasu-card border border-slate-800">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-kasu-emerald shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-200">Aprendizagem para iniciantes</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-kasu-card border border-slate-800">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-kasu-emerald shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-200">Estratégias aplicáveis</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-kasu-card border border-slate-800">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-kasu-emerald shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-200">Foco no mundo digital</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-kasu-card border border-slate-800">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-kasu-gold shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-200">Orientação para criação de oportunidades</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-kasu-card border border-slate-800">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-kasu-gold shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-200">Conteúdo organizado</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-kasu-card border border-slate-800">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-kasu-gold shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-200">Aprendizagem contínua</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-kasu-card border border-slate-800">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-kasu-gold shrink-0"></i>
+                            <span class="text-sm font-medium text-slate-200">Acesso a materiais digitais</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. CONTACTO ==================== -->
+    <section id="contacto" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-kasu-emerald">Fala Connosco</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Pronto Para Dar o Próximo Passo?</h2>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        Tens dúvidas sobre os nossos serviços, formações ou produtos digitais? Entra em contacto diretamente pelo WhatsApp ou envia-nos uma mensagem.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Direct WhatsApp Card -->
+                        <a id="contact-whatsapp-btn" href="https://wa.me/258864891579?text=Ol%C3%A1%20KASU%20Digital!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" 
+                           class="flex items-center gap-4 p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 hover:bg-emerald-900/40 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-kasu-emerald text-white flex items-center justify-center shrink-0 shadow-lg">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-kasu-emerald font-semibold uppercase tracking-wider">WhatsApp Oficial</p>
+                                <p id="display-whatsapp-number" class="text-lg font-bold text-white group-hover:text-kasu-emerald transition-colors">+258 86 489 1579</p>
+                            </div>
+                        </a>
+
+                        <!-- Email Card -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-kasu-card border border-slate-800">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 text-kasu-gold flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">E-mail de Atendimento</p>
+                                <p id="display-contact-email" class="text-base font-bold text-white">contacto@kasudigital.co.mz</p>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Links -->
+                        <div class="pt-2">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Redes Sociais</p>
+                            <div id="contact-socials" class="flex items-center gap-3">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="public-contact-form" class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+                        <h3 class="font-display font-bold text-xl text-white">Envia uma Mensagem</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Teu Nome *</label>
+                                <input type="text" id="contact-name" required placeholder="Ex: Carlos Sitoe" 
+                                       class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm focus:outline-none focus:border-kasu-emerald">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Teu E-mail *</label>
+                                <input type="email" id="contact-email" required placeholder="exemplo@email.com" 
+                                       class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm focus:outline-none focus:border-kasu-emerald">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Mensagem *</label>
+                            <textarea id="contact-message" rows="4" required placeholder="Descreve o teu projeto, dúvida ou interesse..." 
+                                      class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm focus:outline-none focus:border-kasu-emerald"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-emerald w-full py-4 rounded-xl font-bold text-white text-base flex items-center justify-center gap-2">
+                            <span>Enviar Mensagem</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 14. FOOTER ==================== -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-kasu-emerald to-emerald-800 flex items-center justify-center">
+                            <span class="font-display font-extrabold text-white text-lg">K</span>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white tracking-wider">KASU DIGITAL</span>
+                    </div>
+                    <p class="text-kasu-gold font-semibold text-sm">"Aprende. Cria. Cresce. Vende."</p>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Plataforma dedicada ao ensino de marketing digital, empreendedorismo online e soluções digitais estratégicas.
+                    </p>
+                </div>
+
+                <!-- Navigation -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#inicio" class="hover:text-kasu-emerald transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-kasu-emerald transition-colors">Serviços</a></li>
+                        <li><a href="#cursos" class="hover:text-kasu-emerald transition-colors">Cursos e Formações</a></li>
+                        <li><a href="#loja" class="hover:text-kasu-emerald transition-colors">Produtos Digitais</a></li>
+                        <li><a href="#contacto" class="hover:text-kasu-emerald transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Informações Legais</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><button onclick="openLegalModal('privacy')" class="hover:text-kasu-emerald transition-colors">Política de Privacidade</button></li>
+                        <li><button onclick="openLegalModal('terms')" class="hover:text-kasu-emerald transition-colors">Termos e Condições</button></li>
+                        <li><button onclick="openAdminModal()" class="hover:text-kasu-gold transition-colors flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            <span>Acesso Administrativo</span>
+                        </button></li>
+                    </ul>
+                </div>
+
+                <!-- Direct Contact -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Atendimento</h4>
+                    <p class="text-sm text-slate-400 mb-3">Fala connosco diretamente no WhatsApp para solicitar serviços ou adquirir materiais.</p>
+                    <a id="footer-whatsapp-link" href="https://wa.me/258864891579" target="_blank" rel="noopener" 
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-kasu-emerald text-sm font-semibold hover:bg-emerald-500/20 transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>+258 86 489 1579</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© KASU Digital. Todos os direitos reservados.</p>
+                <p>Desenvolvido com foco em inovação e negócios digitais.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PRODUCT / COURSE DETAIL MODAL ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-kasu-card border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-8">
+            <div class="relative h-56 sm:h-64 bg-slate-900">
+                <img id="modal-item-img" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="modal-item-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-lg text-xs font-bold bg-kasu-emerald text-white"></span>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 id="modal-item-title" class="font-display font-extrabold text-2xl text-white"></h3>
+                    <div id="modal-item-price-box" class="text-left sm:text-right"></div>
+                </div>
+                <p id="modal-item-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+                
+                <div id="modal-item-extra" class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-wider text-kasu-gold">O que está incluído / Benefícios:</p>
+                    <ul id="modal-item-benefits" class="space-y-1.5 text-sm text-slate-300"></ul>
+                </div>
+
+                <div id="modal-item-actions" class="pt-2 flex flex-col sm:flex-row gap-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LEGAL MODAL ==================== -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-kasu-card border border-slate-700 rounded-2xl max-w-xl w-full p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <h3 id="legal-modal-title" class="font-display font-bold text-xl text-white"></h3>
+                <button onclick="document.getElementById('legal-modal').classList.add('hidden')" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="legal-modal-body" class="text-sm text-slate-300 space-y-3 max-h-96 overflow-y-auto leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 11 & 12. PRIVATE ADMIN DASHBOARD MODAL ==================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            
+            <!-- LOGIN VIEW (Shown when not authenticated as Admin) -->
+            <div id="admin-login-view" class="bg-kasu-card border border-slate-700/80 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-kasu-emerald/20 border border-kasu-emerald/40 flex items-center justify-center text-kasu-emerald">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white">Painel KASU Digital</h3>
+                            <p class="text-xs text-slate-400">Acesso Restrito ao Proprietário</p>
+                        </div>
+                    </div>
+                    <button onclick="closeAdminModal()" class="p-2 text-slate-400 hover:text-white rounded-lg bg-slate-800/60">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+                    <strong>Segurança & Autenticação:</strong> Apenas o administrador autenticado via Firebase Auth (E-mail/Senha) pode gerir produtos, e-books, cursos e configurações da plataforma.
+                </div>
+
+                <form id="admin-login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">E-mail do Administrador</label>
+                        <input type="email" id="admin-email-input" required placeholder="admin@kasudigital.co.mz" 
+                               class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-kasu-emerald">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Senha</label>
+                        <input type="password" id="admin-pass-input" required placeholder="••••••••" 
+                               class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-kasu-emerald">
+                    </div>
+                    <button type="submit" id="admin-login-submit" class="btn-emerald w-full py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>Entrar no Painel</span>
+                    </button>
+                </form>
+
+                <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
+                    <button type="button" onclick="handlePasswordReset()" class="text-kasu-gold hover:underline">Esqueci a minha senha</button>
+                    <span id="firebase-status-indicator" class="text-slate-500">Estado: Verificando...</span>
+                </div>
+            </div>
+
+            <!-- AUTHENTICATED ADMIN DASHBOARD VIEW -->
+            <div id="admin-dashboard-view" class="hidden bg-kasu-card border border-slate-700 rounded-2xl max-w-6xl w-full overflow-hidden shadow-2xl my-6">
+                <!-- Admin Top Header -->
+                <div class="bg-slate-900 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-kasu-emerald text-white flex items-center justify-center font-bold">K</div>
+                        <div>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white">Gestão KASU DIGITAL</h3>
+                            <p id="admin-user-badge" class="text-xs text-kasu-emerald">Autenticado</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 hover:bg-red-500/20 text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span>Sair</span>
+                        </button>
+                        <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Navigation Tabs -->
+                <div class="bg-slate-950/60 px-6 py-3 border-b border-slate-800 flex items-center gap-2 overflow-x-auto">
+                    <button onclick="switchAdminTab('overview')" data-tab="overview" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-kasu-emerald text-white whitespace-nowrap">Resumo</button>
+                    <button onclick="switchAdminTab('products')" data-tab="products" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/70 text-slate-300 hover:text-white whitespace-nowrap">Produtos & E-books</button>
+                    <button onclick="switchAdminTab('courses')" data-tab="courses" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/70 text-slate-300 hover:text-white whitespace-nowrap">Cursos</button>
+                    <button onclick="switchAdminTab('services')" data-tab="services" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/70 text-slate-300 hover:text-white whitespace-nowrap">Serviços</button>
+                    <button onclick="switchAdminTab('orders')" data-tab="orders" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/70 text-slate-300 hover:text-white whitespace-nowrap">Pedidos & Mensagens</button>
+                    <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/70 text-slate-300 hover:text-white whitespace-nowrap">Configurações do Site</button>
+                </div>
+
+                <!-- Admin Content Area -->
+                <div class="p-6 max-h-[75vh] overflow-y-auto space-y-6">
+                    
+                    <!-- TAB 1: OVERVIEW -->
+                    <div id="tab-overview" class="admin-tab-content space-y-6">
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                                <p class="text-xs text-slate-400">Produtos / E-books</p>
+                                <p id="stat-products" class="font-display font-extrabold text-2xl text-white mt-1">0</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                                <p class="text-xs text-slate-400">Cursos Configurados</p>
+                                <p id="stat-courses" class="font-display font-extrabold text-2xl text-kasu-emerald mt-1">0</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                                <p class="text-xs text-slate-400">Pedidos WhatsApp</p>
+                                <p id="stat-orders" class="font-display font-extrabold text-2xl text-kasu-gold mt-1">0</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                                <p class="text-xs text-slate-400">Mensagens Recebidas</p>
+                                <p id="stat-messages" class="font-display font-extrabold text-2xl text-white mt-1">0</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+                            <h4 class="font-display font-bold text-sm text-kasu-gold">Guia Rápido de Administração</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                • Utiliza o separador <strong>Produtos & E-books</strong> para publicar novos livros digitais, anexar ficheiros PDF (via Firebase Storage ou URL direto), definir preços em Meticais (MZN) ou marcar como gratuito.<br>
+                                • Em <strong>Cursos</strong> podes alternar o estado entre <em>"Em breve"</em>, <em>"Inscrições abertas"</em> ou <em>"Disponível"</em> sem precisar alterar código.<br>
+                                • Em <strong>Configurações do Site</strong> podes atualizar o número de WhatsApp (atual: 864891579), e-mail e textos principais.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: PRODUCTS & E-BOOKS LIBRARY MANAGEMENT -->
+                    <div id="tab-products" class="admin-tab-content hidden space-y-6">
+                        <form id="admin-product-form" class="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h4 id="product-form-heading" class="font-display font-bold text-base text-white">Adicionar Novo Produto Digital / E-book</h4>
+                                <button type="button" onclick="resetProductForm()" class="text-xs text-slate-400 hover:text-white">Limpar Formulário</button>
+                            </div>
+                            <input type="hidden" id="edit-product-id">
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Nome do Produto / E-book *</label>
+                                    <input type="text" id="prod-title" required placeholder="Ex: Guia Prático de Tráfego Pago" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Categoria *</label>
+                                    <select id="prod-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                        <option value="E-books">E-books</option>
+                                        <option value="Guias Digitais">Guias Digitais</option>
+                                        <option value="Templates">Templates</option>
+                                        <option value="Packs de Prompts">Packs de Prompts</option>
+                                        <option value="Planos de Marketing">Planos de Marketing</option>
+                                        <option value="Materiais de Formação">Materiais de Formação</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Tipo de Acesso *</label>
+                                    <select id="prod-access" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                        <option value="paid">Pago (Pedido via WhatsApp / Checkout)</option>
+                                        <option value="free">Gratuito (Download Direto)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Preço (MZN) — Deixe 0 se gratuito</label>
+                                    <input type="number" id="prod-price" value="500" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Preço Promocional Opcional (MZN)</label>
+                                    <input type="number" id="prod-promo-price" placeholder="Ex: 350" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Estado de Publicação</label>
+                                    <select id="prod-published" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                        <option value="true">Publicado (Visível na Loja)</option>
+                                        <option value="false">Oculto (Rascunho)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Upload de Capa (Imagem) ou URL</label>
+                                    <input type="file" id="prod-cover-file" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-kasu-emerald mb-1.5">
+                                    <input type="url" id="prod-cover-url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Upload do E-book / Ficheiro (PDF, ZIP, DOCX)</label>
+                                    <input type="file" id="prod-doc-file" accept=".pdf,.zip,.doc,.docx,.epub" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-kasu-gold mb-1.5">
+                                    <input type="url" id="prod-doc-url" placeholder="Link direto seguro do ficheiro (opcional)" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Descrição Curta *</label>
+                                <input type="text" id="prod-short-desc" required placeholder="Resumo atrativo em 1 frase..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Descrição Completa *</label>
+                                    <textarea id="prod-full-desc" rows="3" required placeholder="Detalhes completos sobre o material..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Benefícios / Conteúdo Incluído (1 por linha)</label>
+                                    <textarea id="prod-benefits" rows="3" placeholder="Ex: Acesso vitalício ao PDF&#10;Exemplos práticos para Moçambique&#10;Checklist de aplicação" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2">
+                                <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                                    <input type="checkbox" id="prod-featured" class="rounded bg-slate-950 border-slate-700 text-kasu-emerald">
+                                    <span>Destacar na Página Inicial</span>
+                                </label>
+                                <button type="submit" id="save-product-btn" class="btn-emerald px-6 py-2.5 rounded-xl font-bold text-white text-sm">
+                                    Guardar Produto / E-book
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Existing Products List -->
+                        <div class="space-y-3">
+                            <h4 class="font-display font-bold text-sm text-white">Biblioteca & Produtos Registados</h4>
+                            <div id="admin-products-list" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: COURSES MANAGEMENT -->
+                    <div id="tab-courses" class="admin-tab-content hidden space-y-6">
+                        <form id="admin-course-form" class="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+                            <h4 class="font-display font-bold text-base text-white">Gerir Curso / Formação</h4>
+                            <input type="hidden" id="edit-course-id">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Nome do Curso *</label>
+                                    <input type="text" id="course-title" required placeholder="Ex: Marketing Digital do Zero" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Nível</label>
+                                    <select id="course-level" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                        <option value="Iniciante">Iniciante</option>
+                                        <option value="Intermediário">Intermediário</option>
+                                        <option value="Avançado">Avançado</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Estado do Curso *</label>
+                                    <select id="course-status" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                        <option value="Em breve">Em breve</option>
+                                        <option value="Inscrições abertas">Inscrições abertas</option>
+                                        <option value="Disponível">Disponível</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Preço (Opcional - ex: 1.500 MZN ou Sob Consulta)</label>
+                                    <input type="text" id="course-price" placeholder="Sob Consulta" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">URL da Imagem de Capa</label>
+                                    <input type="url" id="course-img" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Descrição do Curso *</label>
+                                <textarea id="course-desc" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">O que o aluno vai aprender (1 tópico por linha)</label>
+                                <textarea id="course-learn" rows="3" placeholder="Fundamentos de posicionamento&#10;Criação de ofertas irresistíveis" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm"></textarea>
+                            </div>
+                            <button type="submit" class="btn-emerald px-6 py-2.5 rounded-xl font-bold text-white text-sm">Guardar Curso</button>
+                        </form>
+
+                        <div id="admin-courses-list" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- TAB 4: SERVICES MANAGEMENT -->
+                    <div id="tab-services" class="admin-tab-content hidden space-y-6">
+                        <form id="admin-service-form" class="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+                            <h4 class="font-display font-bold text-base text-white">Adicionar Novo Serviço</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Nome do Serviço *</label>
+                                    <input type="text" id="serv-title" required placeholder="Ex: Gestão de Tráfego Pago" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Ícone (Lucide icon name)</label>
+                                    <input type="text" id="serv-icon" value="sparkles" placeholder="megaphone, layout, rocket, cpu..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Descrição do Serviço *</label>
+                                <textarea id="serv-desc" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm"></textarea>
+                            </div>
+                            <button type="submit" class="btn-emerald px-6 py-2.5 rounded-xl font-bold text-white text-sm">Adicionar Serviço</button>
+                        </form>
+
+                        <div id="admin-services-list" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- TAB 5: ORDERS & MESSAGES -->
+                    <div id="tab-orders" class="admin-tab-content hidden space-y-6">
+                        <div>
+                            <h4 class="font-display font-bold text-base text-kasu-gold mb-3">Pedidos Iniciados via WhatsApp</h4>
+                            <div id="admin-orders-list" class="space-y-2.5"></div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800">
+                            <h4 class="font-display font-bold text-base text-kasu-emerald mb-3">Mensagens do Formulário de Contacto</h4>
+                            <div id="admin-messages-list" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 6: SITE SETTINGS -->
+                    <div id="tab-settings" class="admin-tab-content hidden space-y-6">
+                        <form id="admin-settings-form" class="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+                            <h4 class="font-display font-bold text-base text-white">Configurações Gerais & Contactos da KASU Digital</h4>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Número de WhatsApp (apenas dígitos com código país, ex: 258864891579)</label>
+                                    <input type="text" id="set-whatsapp" value="258864891579" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">E-mail de Contacto</label>
+                                    <input type="email" id="set-email" value="contacto@kasudigital.co.mz" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Instagram URL</label>
+                                    <input type="url" id="set-instagram" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Facebook URL</label>
+                                    <input type="url" id="set-facebook" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">TikTok / YouTube URL</label>
+                                    <input type="url" id="set-tiktok" placeholder="https://tiktok.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Título Principal (Hero)</label>
+                                <input type="text" id="set-hero-title" value="Transforma as tuas ideias em oportunidades digitais." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Subtítulo Principal (Hero)</label>
+                                <textarea id="set-hero-subtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">Aprende marketing digital, cria conteúdos estratégicos, atrai clientes e constrói o teu próprio negócio na internet, mesmo começando do zero.</textarea>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                                <p class="text-xs font-bold text-kasu-gold">Configuração de Pagamentos (M-Pesa / e-Mola / Cartão)</p>
+                                <p class="text-xs text-slate-400">
+                                    Atualmente os pedidos são encaminhados automaticamente para o WhatsApp configurado para confirmação manual. Para ativar pagamentos automáticos M-Pesa/e-Mola no futuro, insira a chave pública do gateway (ex: PaySuite / Flutterwave) abaixo:
+                                </p>
+                                <input type="text" id="set-payment-gateway" placeholder="Chave Pública do Gateway (Opcional - Em preparação)" class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-xs">
+                            </div>
+
+                            <button type="submit" class="btn-emerald px-6 py-3 rounded-xl font-bold text-white text-sm">Guardar Configurações</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC & FIREBASE INTEGRATION ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInWithEmailAndPassword, 
+            signInAnonymously,
+            signInWithCustomToken,
+            sendPasswordResetEmail,
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            addDoc, 
+            updateDoc, 
+            deleteDoc, 
+            collection, 
+            onSnapshot 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { 
+            getStorage, 
+            ref, 
+            uploadBytes, 
+            getDownloadURL 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+        // ==================== DEFAULT SEED DATA ====================
+        const DEFAULT_SETTINGS = {
+            whatsapp: "258864891579",
+            whatsappDisplay: "+258 86 489 1579",
+            email: "contacto@kasudigital.co.mz",
+            instagram: "https://instagram.com",
+            facebook: "https://facebook.com",
+            tiktok: "https://tiktok.com",
+            heroTitle: "Transforma as tuas ideias em oportunidades digitais.",
+            heroSubtitle: "Aprende marketing digital, cria conteúdos estratégicos, atrai clientes e constrói o teu próprio negócio na internet, mesmo começando do zero.",
+            paymentGateway: ""
+        };
+
+        const DEFAULT_SERVICES = [
+            { id: "s1", title: "Criação de estratégias de marketing digital", desc: "Planeamento completo para posicionar a tua marca, atrair o público certo e estruturar canais de venda online.", icon: "compass" },
+            { id: "s2", title: "Planeamento de conteúdo para redes sociais", desc: "Calendário editorial estratégico com ideias de publicações, roteiros e formatos para gerar autoridade e engajamento.", icon: "calendar" },
+            { id: "s3", title: "Criação de anúncios publicitários", desc: "Estruturação de campanhas patrocinadas (Facebook, Instagram e Google) focadas em alcançar potenciais clientes.", icon: "megaphone" },
+            { id: "s4", title: "Criação de páginas de apresentação de produtos", desc: "Páginas modernas e persuasivas desenhadas para destacar os benefícios das tuas ofertas digitais ou físicas.", icon: "layout" },
+            { id: "s5", title: "Criação de landing pages", desc: "Páginas de alta conversão otimizadas para telemóvel, prontas para captar contactos e direcionar vendas.", icon: "monitor-smartphone" },
+            { id: "s6", title: "Desenvolvimento de ideias para negócios digitais", desc: "Validação de nichos, estruturação de modelos de negócio online e definição de fontes de rendimento.", icon: "lightbulb" },
+            { id: "s7", title: "Estratégias de crescimento nas redes sociais", desc: "Otimização de perfil, posicionamento visual e técnicas orgânicas para aumentar o alcance da tua marca.", icon: "trending-up" },
+            { id: "s8", title: "Criação de conteúdos com inteligência artificial", desc: "Produção ágil de textos, roteiros, imagens e materiais promocionais utilizando ferramentas modernas de IA.", icon: "cpu" },
+            { id: "s9", title: "Consultoria e orientação para iniciantes no digital", desc: "Acompanhamento individual para quem deseja dar os primeiros passos no marketing digital com clareza.", icon: "user-check" },
+            { id: "s10", title: "Criação e organização de produtos digitais", desc: "Apoio na formatação de e-books, guias, cursos e materiais educativos prontos para comercialização.", icon: "book-open" },
+            { id: "s11", title: "Estratégias de divulgação e vendas", desc: "Funis simples de atendimento via WhatsApp e redes sociais para converter interessados em clientes.", icon: "shopping-bag" },
+            { id: "s12", title: "Apoio na construção de marcas digitais", desc: "Definição de identidade, tom de comunicação, proposta de valor e presença profissional na internet.", icon: "award" }
+        ];
+
+        const DEFAULT_COURSES = [
+            {
+                id: "c1",
+                title: "Marketing Digital do Zero",
+                level: "Iniciante",
+                status: "Inscrições abertas",
+                price: "Sob Consulta",
+                img: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=800&q=80",
+                desc: "Aprende os pilares essenciais do marketing na internet, desde a criação de presença profissional até às primeiras estratégias de atração de clientes.",
+                learn: ["Fundamentos do ecossistema digital", "Posicionamento de marca e perfil", "Como atrair público qualificado", "Primeiros passos para vender online"]
+            },
+            {
+                id: "c2",
+                title: "Como Criar um Negócio Online",
+                level: "Iniciante",
+                status: "Em breve",
+                price: "Sob Consulta",
+                img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80",
+                desc: "Um guia estruturado para transformar conhecimentos, habilidades ou produtos em um negócio digital organizado e escalável.",
+                learn: ["Escolha de nicho e validação de ideias", "Modelos de negócios digitais", "Estruturação de ofertas e preços", "Atendimento e retenção de clientes"]
+            },
+            {
+                id: "c3",
+                title: "Estratégias de Tráfego e Publicidade",
+                level: "Intermediário",
+                status: "Em breve",
+                price: "Sob Consulta",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+                desc: "Domina a criação de campanhas de anúncios pagos, segmentação inteligente, definição de orçamento e análise de métricas.",
+                learn: ["Configuração profissional de campanhas", "Segmentação de públicos", "Criativos que chamam atenção", "Leitura e otimização de resultados"]
+            },
+            {
+                id: "c4",
+                title: "Criação de Conteúdo para Redes Sociais",
+                level: "Iniciante",
+                status: "Inscrições abertas",
+                price: "Sob Consulta",
+                img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80",
+                desc: "Aprende a planejar, roteirizar e produzir conteúdos estratégicos que geram autoridade e conexão genuína com a audiência.",
+                learn: ["Planeamento de calendário editorial", "Roteiros para vídeos curtos e carrosséis", "Ganchos visuais e retenção", "Consistência e crescimento orgânico"]
+            },
+            {
+                id: "c5",
+                title: "Copywriting e Vendas",
+                level: "Intermediário",
+                status: "Em breve",
+                price: "Sob Consulta",
+                img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
+                desc: "Descobre como utilizar palavras estratégicas para despertar interesse, comunicar valor e conduzir clientes à decisão de compra.",
+                learn: ["Psicologia da persuasão ética", "Estruturas de textos para anúncios e páginas", "Quebra de objeções no atendimento", "Fechamento de vendas pelo WhatsApp"]
+            },
+            {
+                id: "c6",
+                title: "Inteligência Artificial Aplicada ao Marketing",
+                level: "Iniciante",
+                status: "Inscrições abertas",
+                price: "Sob Consulta",
+                img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
+                desc: "Multiplica a tua produtividade utilizando ferramentas de IA para gerar ideias, textos, roteiros, planos de ação e materiais digitais.",
+                learn: ["Engenharia de prompts para marketing", "Criação rápida de conteúdo e copy", "Planeamento de campanhas com IA", "Automação de tarefas criativas"]
+            }
+        ];
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: "p1",
+                title: "Guia Inicial: Primeiros Passos no Marketing Digital",
+                category: "E-books",
+                access: "free",
+                price: 0,
+                promoPrice: null,
+                published: true,
+                featured: true,
+                coverUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
+                docUrl: "#biblioteca-gratuita",
+                shortDesc: "Material introdutório gratuito da KASU Digital para compreenderes como funciona o mercado digital.",
+                fullDesc: "Este guia digital foi criado especialmente para iniciantes que desejam compreender os conceitos fundamentais do marketing digital, posicionamento nas redes sociais e criação de oportunidades online sem complicações.",
+                benefits: ["Leitura clara e objetiva em PDF", "Conceitos essenciais explicados do zero", "Checklist prático para aplicar hoje mesmo", "Acesso gratuito imediato"]
+            },
+            {
+                id: "p2",
+                title: "Manual Prático de Vendas pelo WhatsApp",
+                category: "Guias Digitais",
+                access: "paid",
+                price: 450,
+                promoPrice: 300,
+                published: true,
+                featured: true,
+                coverUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
+                docUrl: "",
+                shortDesc: "Scripts de atendimento, abordagem consultiva e técnicas para transformar conversas em vendas.",
+                fullDesc: "Aprende a organizar o teu WhatsApp Business, responder clientes com profissionalismo, apresentar propostas de valor e realizar acompanhamento sem parecer insistente.",
+                benefits: ["Modelos de mensagens prontas a adaptar", "Estrutura de atendimento profissional", "Técnicas de apresentação de ofertas", "Entrega digital imediata após confirmação"]
+            },
+            {
+                id: "p3",
+                title: "Pack de 50 Prompts de IA para Criadores e Negócios",
+                category: "Packs de Prompts",
+                access: "paid",
+                price: 350,
+                promoPrice: null,
+                published: true,
+                featured: true,
+                coverUrl: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
+                docUrl: "",
+                shortDesc: "Comandos estratégicos testados para gerar ideias de posts, anúncios, roteiros e ofertas em segundos.",
+                fullDesc: "Um repositório organizado de comandos (prompts) para utilizares em ferramentas de Inteligência Artificial e acelerar toda a tua produção de conteúdo e planeamento comercial.",
+                benefits: ["Prompts para Instagram, Facebook e TikTok", "Comandos para textos de anúncios e vendas", "Fácil de copiar, colar e personalizar", "Atualizado para ferramentas modernas de IA"]
+            }
+        ];
+
+        // ==================== APPLICATION STATE ====================
+        let appState = {
+            settings: { ...DEFAULT_SETTINGS },
+            services: [...DEFAULT_SERVICES],
+            courses: [...DEFAULT_COURSES],
+            products: [...DEFAULT_PRODUCTS],
+            orders: [],
+            messages: [],
+            selectedCategory: "Todos",
+            searchQuery: "",
+            isAdminAuthenticated: false,
+            currentUser: null
+        };
+
+        // ==================== FIREBASE SETUP ====================
+        let db = null;
+        let auth = null;
+        let storage = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kasu-digital-prod';
+        let firebaseConfigured = false;
+
+        async function initFirebase() {
+            const statusEl = document.getElementById('firebase-status-indicator');
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+                    storage = getStorage(app);
+                    firebaseConfigured = true;
+
+                    // Authenticate initial session (Rule 3)
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        appState.currentUser = user;
+                        // Only non-anonymous users with email/password are considered full Admins
+                        const isRealAdmin = user && !user.isAnonymous && user.email;
+                        appState.isAdminAuthenticated = Boolean(isRealAdmin);
+                        updateAdminUIState();
+
+                        if (user) {
+                            subscribeToFirestoreData(isRealAdmin);
+                        }
+                    });
+
+                    if (statusEl) statusEl.textContent = "Firebase Ativo";
+                } else {
+                    if (statusEl) statusEl.textContent = "Modo Demonstração (Sem Config Externa)";
+                    renderAll();
+                }
+            } catch (error) {
+                console.warn("Aviso Firebase:", error.message);
+                if (statusEl) statusEl.textContent = "Modo Local Ativo";
+                renderAll();
+            }
+        }
+
+        function subscribeToFirestoreData(isAdmin) {
+            if (!db || !appState.currentUser) return;
+
+            // Public Settings
+            onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'main'), (snap) => {
+                if (snap.exists()) {
+                    appState.settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+                    applySettingsToDOM();
+                }
+            }, (err) => console.warn("Erro settings:", err));
+
+            // Public Products & E-books
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'products'), (snap) => {
+                if (!snap.empty) {
+                    appState.products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                }
+                renderProducts();
+                renderHighlights();
+                updateAdminStats();
+            }, (err) => console.warn("Erro products:", err));
+
+            // Public Courses
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'courses'), (snap) => {
+                if (!snap.empty) {
+                    appState.courses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                }
+                renderCourses();
+                updateAdminStats();
+            }, (err) => console.warn("Erro courses:", err));
+
+            // Public Services
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'services'), (snap) => {
+                if (!snap.empty) {
+                    appState.services = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                }
+                renderServices();
+            }, (err) => console.warn("Erro services:", err));
+
+            // Admin Private Data (Orders & Contact Messages)
+            if (isAdmin) {
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), (snap) => {
+                    appState.orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAdminOrders();
+                    updateAdminStats();
+                }, (err) => console.warn("Erro orders:", err));
+
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'messages'), (snap) => {
+                    appState.messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAdminMessages();
+                    updateAdminStats();
+                }, (err) => console.warn("Erro messages:", err));
+            }
+        }
+
+        // ==================== UI HELPERS & TOASTS ====================
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'error' ? 'border-red-500/50 bg-red-950/90 text-red-100' : 'border-kasu-emerald/50 bg-slate-900/95 text-white';
+            toast.className = `pointer-events-auto p-4 rounded-xl border ${borderClass} shadow-2xl backdrop-blur-md text-sm flex items-center justify-between gap-3 transition-all duration-300`;
+            toast.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white">&times;</button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentElement) toast.remove();
+            }, 4500);
+        };
+
+        function formatCurrency(val) {
+            const num = Number(val);
+            if (!num || num <= 0) return "Gratuito";
+            return `${num.toLocaleString('pt-MZ')} MZN`;
+        }
+
+        function buildWhatsAppUrl(text) {
+            const phone = (appState.settings.whatsapp || "258864891579").replace(/\D/g, '');
+            const formattedPhone = phone.startsWith('258') ? phone : `258${phone}`;
+            return `https://wa.me/${formattedPhone}?text=${encodeURIComponent(text)}`;
+        }
+
+        async function logOrderEvent(itemType, itemName, priceText) {
+            const orderRecord = {
+                itemType,
+                itemName,
+                price: priceText,
+                createdAt: new Date().toISOString()
+            };
+            appState.orders.unshift(orderRecord);
+            updateAdminStats();
+            if (db && appState.currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), orderRecord);
+                } catch (e) {
+                    // Fail silently for public user if rules restrict write
+                }
+            }
+        }
+
+        // ==================== RENDERING SECTIONS ====================
+        function applySettingsToDOM() {
+            const s = appState.settings;
+            document.getElementById('hero-title').innerHTML = s.heroTitle.replace('oportunidades digitais.', '<span class="text-transparent bg-clip-text bg-gradient-to-r from-kasu-emerald via-emerald-300 to-kasu-gold">oportunidades digitais.</span>');
+            document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+            document.getElementById('display-contact-email').textContent = s.email;
+            
+            const cleanPhone = (s.whatsapp || "258864891579").replace(/\D/g, '');
+            const displayPhone = cleanPhone.startsWith('258') 
+                ? `+258 ${cleanPhone.slice(3,5)} ${cleanPhone.slice(5,8)} ${cleanPhone.slice(8)}` 
+                : `+258 ${cleanPhone}`;
+            document.getElementById('display-whatsapp-number').textContent = displayPhone;
+
+            const waUrl = buildWhatsAppUrl("Olá KASU Digital! Gostaria de saber mais informações sobre os vossos serviços e produtos.");
+            document.getElementById('contact-whatsapp-btn').href = waUrl;
+            document.getElementById('footer-whatsapp-link').href = waUrl;
+            document.getElementById('footer-whatsapp-link').querySelector('span').textContent = displayPhone;
+
+            // Render Socials
+            const socialsContainer = document.getElementById('contact-socials');
+            socialsContainer.innerHTML = '';
+            const links = [
+                { name: 'Instagram', url: s.instagram, icon: 'instagram' },
+                { name: 'Facebook', url: s.facebook, icon: 'facebook' },
+                { name: 'TikTok / Vídeo', url: s.tiktok, icon: 'play-circle' }
+            ];
+            links.forEach(l => {
+                if (l.url) {
+                    socialsContainer.innerHTML += `
+                        <a href="${l.url}" target="_blank" rel="noopener" title="${l.name}" class="w-10 h-10 rounded-xl bg-kasu-card border border-slate-700 hover:border-kasu-emerald text-slate-300 hover:text-kasu-emerald flex items-center justify-center transition-all">
+                            <i data-lucide="${l.icon}" class="w-5 h-5"></i>
+                        </a>
+                    `;
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function renderHighlights() {
+            const grid = document.getElementById('highlights-grid');
+            const featuredProducts = appState.products.filter(p => p.published && p.featured).slice(0, 2);
+            const featuredCourse = appState.courses[0];
+
+            let html = '';
+            featuredProducts.forEach(p => {
+                const priceLabel = p.access === 'free' ? 'Gratuito' : formatCurrency(p.promoPrice || p.price);
+                html += `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-kasu-emerald border border-emerald-500/30">${p.category}</span>
+                                <span class="text-xs font-bold text-kasu-gold">${priceLabel}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-white line-clamp-1">${p.title}</h3>
+                            <p class="text-slate-400 text-xs mt-1.5 line-clamp-2">${p.shortDesc}</p>
+                        </div>
+                        <button onclick="openProductDetail('${p.id}')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800/90 hover:bg-kasu-emerald text-white text-xs font-semibold transition-colors">
+                            Ver Detalhes
+                        </button>
+                    </div>
+                `;
+            });
+
+            if (featuredCourse) {
+                html += `
+                    <div class="glass-card gold-accent-border rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-500/15 text-kasu-gold border border-amber-500/30">Formação</span>
+                                <span class="text-xs font-semibold text-slate-300">${featuredCourse.status}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-white line-clamp-1">${featuredCourse.title}</h3>
+                            <p class="text-slate-400 text-xs mt-1.5 line-clamp-2">${featuredCourse.desc}</p>
+                        </div>
+                        <button onclick="openCourseDetail('${featuredCourse.id}')" class="mt-4 w-full py-2.5 rounded-xl btn-gold-outline text-xs font-semibold">
+                            Ver Formação
+                        </button>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = appState.services.map(s => {
+                const waMsg = `Olá KASU Digital! Tenho interesse em solicitar o seguinte serviço: *${s.title}*. Gostaria de mais informações.`;
+                const waLink = buildWhatsAppUrl(waMsg);
+                return `
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-kasu-emerald mb-5">
+                                <i data-lucide="${s.icon || 'briefcase'}" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white mb-2.5">${s.title}</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">${s.desc}</p>
+                        </div>
+                        <a href="${waLink}" target="_blank" rel="noopener" onclick="window.handleServiceRequest('${s.title.replace(/'/g, "\\'")}')"
+                           class="w-full py-3 px-4 rounded-xl bg-slate-800/90 hover:bg-kasu-emerald border border-slate-700 hover:border-kasu-emerald text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Solicitar Serviço</span>
+                        </a>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        window.handleServiceRequest = function(serviceName) {
+            logOrderEvent("Serviço", serviceName, "Orçamento WhatsApp");
+        };
+
+        function renderCourses() {
+            const grid = document.getElementById('courses-grid');
+            grid.innerHTML = appState.courses.map(c => {
+                let statusBadgeClass = "bg-slate-800 text-slate-300 border-slate-700";
+                if (c.status === "Inscrições abertas") statusBadgeClass = "bg-emerald-500/15 text-kasu-emerald border-emerald-500/40";
+                if (c.status === "Disponível") statusBadgeClass = "bg-amber-500/15 text-kasu-gold border-amber-500/40";
+
+                const waMsg = `Olá KASU Digital! Gostaria de obter informações e fazer a minha inscrição/pré-reserva no curso: *${c.title}* (${c.status}).`;
+                const waUrl = buildWhatsAppUrl(waMsg);
+
+                return `
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 bg-slate-900">
+                                <img src="${c.img}" onerror="this.src='https://placehold.co/600x400/0E1522/10B981?text=Curso+KASU+Digital'" alt="${c.title}" class="w-full h-full object-cover">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-lg text-xs font-bold border backdrop-blur-md ${statusBadgeClass}">
+                                    ${c.status}
+                                </span>
+                                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-black/75 text-slate-200 border border-slate-700">
+                                    Nível: ${c.level}
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-display font-bold text-xl text-white mb-2">${c.title}</h3>
+                                <p class="text-slate-400 text-sm leading-relaxed line-clamp-3">${c.desc}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 space-y-3">
+                            <div class="flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                                <span>Investimento:</span>
+                                <span class="font-bold text-white">${c.price || 'Sob Consulta'}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="openCourseDetail('${c.id}')" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors">
+                                    Ver Formação
+                                </button>
+                                <a href="${waUrl}" target="_blank" rel="noopener" onclick="window.handleServiceRequest('Curso: ${c.title.replace(/'/g, "\\'")}')"
+                                   class="btn-emerald py-2.5 px-3 rounded-xl text-white text-xs font-bold text-center flex items-center justify-center gap-1">
+                                    <span>Inscrever-me</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderProducts() {
+            const visibleProducts = appState.products.filter(p => p.published !== false);
+            
+            // Build dynamic category pills
+            const categories = ["Todos", ...new Set(visibleProducts.map(p => p.category))];
+            const filtersEl = document.getElementById('category-filters');
+            filtersEl.innerHTML = categories.map(cat => {
+                const active = appState.selectedCategory === cat;
+                return `
+                    <button onclick="setProductCategory('${cat}')" 
+                            class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${active ? 'bg-kasu-emerald text-white shadow-lg shadow-emerald-900/40' : 'bg-kasu-card text-slate-300 border border-slate-800 hover:border-slate-600'}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+
+            // Filter by category and search query
+            const filtered = visibleProducts.filter(p => {
+                const matchCat = appState.selectedCategory === "Todos" || p.category === appState.selectedCategory;
+                const q = appState.searchQuery.toLowerCase().trim();
+                const matchSearch = !q || p.title.toLowerCase().includes(q) || p.shortDesc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            const grid = document.getElementById('products-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 glass-card rounded-2xl">
+                        <p class="text-slate-400 text-sm">Nenhum produto digital ou e-book encontrado para este filtro.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const isFree = p.access === 'free' || Number(p.price) === 0;
+                const hasPromo = !isFree && p.promoPrice && Number(p.promoPrice) > 0 && Number(p.promoPrice) < Number(p.price);
+                
+                let priceHtml = '';
+                if (isFree) {
+                    priceHtml = `<span class="text-lg font-extrabold text-kasu-emerald">Gratuito</span>`;
+                } else if (hasPromo) {
+                    priceHtml = `
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-lg font-extrabold text-kasu-gold">${formatCurrency(p.promoPrice)}</span>
+                            <span class="text-xs text-slate-500 line-through">${formatCurrency(p.price)}</span>
+                        </div>
+                    `;
+                } else {
+                    priceHtml = `<span class="text-lg font-extrabold text-white">${formatCurrency(p.price)}</span>`;
+                }
+
+                const finalPriceLabel = isFree ? "Gratuito" : formatCurrency(hasPromo ? p.promoPrice : p.price);
+                const waBuyMsg = `Olá KASU Digital! Quero adquirir o produto digital: *${p.title}* (${p.category}) — Valor: *${finalPriceLabel}*. Como posso proceder?`;
+                const waBuyUrl = buildWhatsAppUrl(waBuyMsg);
+
+                const primaryActionBtn = isFree
+                    ? `<button onclick="handleFreeDownload('${p.id}')" class="btn-emerald py-2.5 px-3 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                           <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                           <span>Aceder / Baixar</span>
+                       </button>`
+                    : `<a href="${waBuyUrl}" target="_blank" rel="noopener" onclick="window.handleProductOrder('${p.id}')" class="btn-emerald py-2.5 px-3 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                           <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                           <span>Comprar Agora</span>
+                       </a>`;
+
+                return `
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-52 bg-slate-900">
+                                <img src="${p.coverUrl}" onerror="this.src='https://placehold.co/600x400/0E1522/D4AF37?text=KASU+Digital'" alt="${p.title}" class="w-full h-full object-cover">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-lg text-xs font-bold bg-slate-950/85 text-kasu-gold border border-kasu-gold/30 backdrop-blur">
+                                    ${p.category}
+                                </span>
+                                ${isFree ? '<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-kasu-emerald text-white">Acesso Livre</span>' : ''}
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-display font-bold text-lg text-white mb-2">${p.title}</h3>
+                                <p class="text-slate-400 text-sm leading-relaxed line-clamp-2">${p.shortDesc}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 space-y-4">
+                            <div class="flex items-center justify-between border-t border-slate-800 pt-3">
+                                <span class="text-xs text-slate-400">Valor:</span>
+                                ${priceHtml}
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="openProductDetail('${p.id}')" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors">
+                                    Ver Produto
+                                </button>
+                                ${primaryActionBtn}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        window.setProductCategory = function(cat) {
+            appState.selectedCategory = cat;
+            renderProducts();
+        };
+
+        document.getElementById('product-search').addEventListener('input', (e) => {
+            appState.searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        // ==================== DETAIL MODALS (PRODUCTS & COURSES) ====================
+        window.openProductDetail = function(productId) {
+            const p = appState.products.find(item => item.id === productId);
+            if (!p) return;
+
+            const isFree = p.access === 'free' || Number(p.price) === 0;
+            const hasPromo = !isFree && p.promoPrice && Number(p.promoPrice) > 0 && Number(p.promoPrice) < Number(p.price);
+            const finalPriceLabel = isFree ? "Gratuito" : formatCurrency(hasPromo ? p.promoPrice : p.price);
+
+            document.getElementById('modal-item-img').src = p.coverUrl;
+            document.getElementById('modal-item-badge').textContent = p.category;
+            document.getElementById('modal-item-title').textContent = p.title;
+            document.getElementById('modal-item-desc').textContent = p.fullDesc || p.shortDesc;
+
+            document.getElementById('modal-item-price-box').innerHTML = isFree
+                ? `<span class="text-xl font-extrabold text-kasu-emerald">Gratuito</span>`
+                : `<span class="text-xl font-extrabold text-kasu-gold">${finalPriceLabel}</span>`;
+
+            const benefits = Array.isArray(p.benefits) ? p.benefits : ["Material digital estruturado da KASU Digital"];
+            document.getElementById('modal-item-benefits').innerHTML = benefits.map(b => `
+                <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-kasu-emerald shrink-0"></i>
+                    <span>${b}</span>
+                </li>
+            `).join('');
+
+            const waBuyMsg = `Olá KASU Digital! Quero adquirir o produto digital: *${p.title}* (${p.category}) — Valor: *${finalPriceLabel}*.`;
+            const waBuyUrl = buildWhatsAppUrl(waBuyMsg);
+
+            document.getElementById('modal-item-actions').innerHTML = isFree
+                ? `<button onclick="handleFreeDownload('${p.id}')" class="btn-emerald w-full py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2">
+                       <i data-lucide="download" class="w-4 h-4"></i>
+                       <span>Baixar / Aceder Agora</span>
+                   </button>`
+                : `<a href="${waBuyUrl}" target="_blank" rel="noopener" onclick="window.handleProductOrder('${p.id}')" class="btn-emerald w-full py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2">
+                       <i data-lucide="message-circle" class="w-4 h-4"></i>
+                       <span>Comprar Agora via WhatsApp (${finalPriceLabel})</span>
+                   </a>`;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        window.openCourseDetail = function(courseId) {
+            const c = appState.courses.find(item => item.id === courseId);
+            if (!c) return;
+
+            document.getElementById('modal-item-img').src = c.img;
+            document.getElementById('modal-item-badge').textContent = `${c.status} • Nível ${c.level}`;
+            document.getElementById('modal-item-title').textContent = c.title;
+            document.getElementById('modal-item-desc').textContent = c.desc;
+            document.getElementById('modal-item-price-box').innerHTML = `<span class="text-base font-bold text-kasu-gold">${c.price || 'Sob Consulta'}</span>`;
+
+            const topics = Array.isArray(c.learn) ? c.learn : ["Conteúdo prático passo a passo"];
+            document.getElementById('modal-item-benefits').innerHTML = topics.map(t => `
+                <li class="flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-kasu-emerald shrink-0"></i>
+                    <span>${t}</span>
+                </li>
+            `).join('');
+
+            const waMsg = `Olá KASU Digital! Quero inscrever-me / saber mais sobre o curso: *${c.title}* (${c.status}).`;
+            document.getElementById('modal-item-actions').innerHTML = `
+                <a href="${buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener" onclick="window.handleServiceRequest('Curso: ${c.title.replace(/'/g, "\\'")}')" class="btn-emerald w-full py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Inscrever-me / Pedir Informações</span>
+                </a>
+            `;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        window.closeDetailModal = function() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        };
+
+        window.handleProductOrder = function(productId) {
+            const p = appState.products.find(item => item.id === productId);
+            if (!p) return;
+            const priceLabel = formatCurrency(p.promoPrice || p.price);
+            logOrderEvent("Produto Digital", p.title, priceLabel);
+        };
+
+        window.handleFreeDownload = function(productId) {
+            const p = appState.products.find(item => item.id === productId);
+            if (!p) return;
+            if (p.docUrl && p.docUrl !== "#biblioteca-gratuita" && p.docUrl.startsWith("http")) {
+                window.open(p.docUrl, "_blank");
+                showToast("A abrir o ficheiro digital...");
+            } else {
+                showToast("Este material gratuito está pronto! Se ainda não anexaste o PDF no painel, podes enviá-lo pelo WhatsApp.", "success");
+            }
+        };
+
+        // ==================== CONTACT FORM SUBMISSION ====================
+        document.getElementById('public-contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+
+            const msgObj = {
+                name,
+                email,
+                message,
+                createdAt: new Date().toISOString()
+            };
+
+            appState.messages.unshift(msgObj);
+            updateAdminStats();
+
+            if (db && appState.currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'messages'), msgObj);
+                } catch (err) {
+                    console.warn("Mensagem guardada localmente:", err);
+                }
+            }
+
+            e.target.reset();
+            showToast("Mensagem enviada com sucesso! A equipa KASU Digital entrará em contacto.");
+        });
+
+        // ==================== LEGAL MODAL ====================
+        window.openLegalModal = function(type) {
+            const titleEl = document.getElementById('legal-modal-title');
+            const bodyEl = document.getElementById('legal-modal-body');
+
+            if (type === 'privacy') {
+                titleEl.textContent = "Política de Privacidade — KASU Digital";
+                bodyEl.innerHTML = `
+                    <p>A <strong>KASU Digital</strong> respeita a privacidade de todos os visitantes, alunos e clientes.</p>
+                    <p><strong>1. Recolha de Dados:</strong> Recolhemos apenas as informações fornecidas voluntariamente por si através do formulário de contacto ou atendimento via WhatsApp (nome, e-mail e mensagem).</p>
+                    <p><strong>2. Utilização:</strong> Os dados são utilizados exclusivamente para responder às suas solicitações, processar pedidos de produtos digitais e prestar suporte educativo.</p>
+                    <p><strong>3. Segurança:</strong> Os ficheiros digitais e registos administrativos são protegidos por autenticação e regras de acesso restrito.</p>
+                `;
+            } else {
+                titleEl.textContent = "Termos e Condições — KASU Digital";
+                bodyEl.innerHTML = `
+                    <p>Bem-vindo à plataforma oficial da <strong>KASU Digital</strong>.</p>
+                    <p><strong>1. Propriedade Intelectual:</strong> Todos os e-books, guias, templates, cursos e materiais disponibilizados destinam-se ao uso pessoal ou profissional do adquirente, sendo proibida a revenda ou distribuição não autorizada.</p>
+                    <p><strong>2. Produtos Digitais e Serviços:</strong> Os prazos de entrega de serviços personalizados e o acesso a materiais pagos são confirmados diretamente no atendimento oficial da KASU Digital.</p>
+                `;
+            }
+            document.getElementById('legal-modal').classList.remove('hidden');
+        };
+
+        // ==================== ADMIN PANEL AUTHENTICATION & MANAGEMENT ====================
+        window.openAdminModal = function() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            updateAdminUIState();
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        };
+
+        function updateAdminUIState() {
+            const loginView = document.getElementById('admin-login-view');
+            const dashView = document.getElementById('admin-dashboard-view');
+
+            if (appState.isAdminAuthenticated) {
+                loginView.classList.add('hidden');
+                dashView.classList.remove('hidden');
+                document.getElementById('admin-user-badge').textContent = `Admin: ${appState.currentUser.email}`;
+                renderAdminLists();
+                updateAdminStats();
+                populateSettingsForm();
+            } else {
+                loginView.classList.remove('hidden');
+                dashView.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email-input').value.trim();
+            const pass = document.getElementById('admin-pass-input').value;
+
+            if (!firebaseConfigured || !auth) {
+                showToast("Para ativar o login real com e-mail/senha, configure o projeto Firebase no ambiente de hospedagem.", "error");
+                return;
+            }
+
+            try {
+                const btn = document.getElementById('admin-login-submit');
+                btn.disabled = true;
+                btn.textContent = "A autenticar...";
+                await signInWithEmailAndPassword(auth, email, pass);
+                showToast("Bem-vindo ao Painel Administrativo KASU Digital!");
+            } catch (error) {
+                showToast("Credenciais inválidas ou utilizador não registado no Firebase Auth.", "error");
+            } finally {
+                const btn = document.getElementById('admin-login-submit');
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i><span>Entrar no Painel</span>`;
+                lucide.createIcons();
+            }
+        });
+
+        window.handlePasswordReset = async function() {
+            const email = document.getElementById('admin-email-input').value.trim();
+            if (!email) {
+                showToast("Insira o seu e-mail de administrador no campo acima primeiro.", "error");
+                return;
+            }
+            if (!auth) return;
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showToast("E-mail de recuperação de senha enviado!");
+            } catch (err) {
+                showToast("Não foi possível enviar o e-mail de recuperação.", "error");
+            }
+        };
+
+        window.handleAdminLogout = async function() {
+            if (auth) {
+                await signOut(auth);
+                await signInAnonymously(auth);
+            }
+            appState.isAdminAuthenticated = false;
+            updateAdminUIState();
+            showToast("Sessão encerrada com segurança.");
+        };
+
+        window.switchAdminTab = function(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = "admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-kasu-emerald text-white whitespace-nowrap";
+                } else {
+                    btn.className = "admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/70 text-slate-300 hover:text-white whitespace-nowrap";
+                }
+            });
+        };
+
+        function updateAdminStats() {
+            document.getElementById('stat-products').textContent = appState.products.length;
+            document.getElementById('stat-courses').textContent = appState.courses.length;
+            document.getElementById('stat-orders').textContent = appState.orders.length;
+            document.getElementById('stat-messages').textContent = appState.messages.length;
+        }
+
+        // ==================== ADMIN CRUD: PRODUCTS & E-BOOKS ====================
+        async function uploadFileIfPresent(fileInputId, folder) {
+            const input = document.getElementById(fileInputId);
+            if (!input || !input.files || input.files.length === 0) return null;
+            if (!storage) {
+                showToast("Firebase Storage não configurado. Utilize o campo de URL direto.", "error");
+                return null;
+            }
+            const file = input.files[0];
+            const storageRef = ref(storage, `artifacts/${appId}/public/${folder}/${Date.now()}_${file.name}`);
+            await uploadBytes(storageRef, file);
+            return await getDownloadURL(storageRef);
+        }
+
+        document.getElementById('admin-product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!appState.isAdminAuthenticated) return;
+
+            const saveBtn = document.getElementById('save-product-btn');
+            saveBtn.disabled = true;
+            saveBtn.textContent = "A guardar...";
+
+            try {
+                const editId = document.getElementById('edit-product-id').value;
+                const uploadedCover = await uploadFileIfPresent('prod-cover-file', 'covers');
+                const uploadedDoc = await uploadFileIfPresent('prod-doc-file', 'ebooks');
+
+                const coverUrl = uploadedCover || document.getElementById('prod-cover-url').value.trim() || "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80";
+                const docUrl = uploadedDoc || document.getElementById('prod-doc-url').value.trim();
+
+                const benefitsRaw = document.getElementById('prod-benefits').value.trim();
+                const benefits = benefitsRaw ? benefitsRaw.split('\n').map(l => l.trim()).filter(Boolean) : ["Material digital KASU Digital"];
+
+                const productData = {
+                    title: document.getElementById('prod-title').value.trim(),
+                    category: document.getElementById('prod-category').value,
+                    access: document.getElementById('prod-access').value,
+                    price: Number(document.getElementById('prod-price').value) || 0,
+                    promoPrice: Number(document.getElementById('prod-promo-price').value) || null,
+                    published: document.getElementById('prod-published').value === 'true',
+                    featured: document.getElementById('prod-featured').checked,
+                    coverUrl,
+                    docUrl,
+                    shortDesc: document.getElementById('prod-short-desc').value.trim(),
+                    fullDesc: document.getElementById('prod-full-desc').value.trim(),
+                    benefits,
+                    updatedAt: new Date().toISOString()
+                };
+
+                if (db) {
+                    if (editId) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', editId), productData, { merge: true });
+                    } else {
+                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'products'), productData);
+                    }
+                }
+
+                resetProductForm();
+                showToast("Produto / E-book guardado com sucesso!");
+            } catch (err) {
+                showToast("Erro ao guardar produto: " + err.message, "error");
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = "Guardar Produto / E-book";
+            }
+        });
+
+        window.editProduct = function(id) {
+            const p = appState.products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('edit-product-id').value = p.id;
+            document.getElementById('product-form-heading').textContent = `Editar: ${p.title}`;
+            document.getElementById('prod-title').value = p.title;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-access').value = p.access || 'paid';
+            document.getElementById('prod-price').value = p.price || 0;
+            document.getElementById('prod-promo-price').value = p.promoPrice || '';
+            document.getElementById('prod-published').value = String(p.published !== false);
+            document.getElementById('prod-featured').checked = Boolean(p.featured);
+            document.getElementById('prod-cover-url').value = p.coverUrl || '';
+            document.getElementById('prod-doc-url').value = p.docUrl || '';
+            document.getElementById('prod-short-desc').value = p.shortDesc || '';
+            document.getElementById('prod-full-desc').value = p.fullDesc || '';
+            document.getElementById('prod-benefits').value = (p.benefits || []).join('\n');
+        };
+
+        window.resetProductForm = function() {
+            document.getElementById('admin-product-form').reset();
+            document.getElementById('edit-product-id').value = '';
+            document.getElementById('product-form-heading').textContent = "Adicionar Novo Produto Digital / E-book";
+        };
+
+        window.deleteProduct = async function(id) {
+            if (!appState.isAdminAuthenticated || !db) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+                showToast("Produto removido.");
+            } catch (err) {
+                showToast("Erro ao remover produto.", "error");
+            }
+        };
+
+        // ==================== ADMIN CRUD: COURSES ====================
+        document.getElementById('admin-course-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!appState.isAdminAuthenticated) return;
+
+            const editId = document.getElementById('edit-course-id').value;
+            const learnRaw = document.getElementById('course-learn').value.trim();
+            const courseData = {
+                title: document.getElementById('course-title').value.trim(),
+                level: document.getElementById('course-level').value,
+                status: document.getElementById('course-status').value,
+                price: document.getElementById('course-price').value.trim() || "Sob Consulta",
+                img: document.getElementById('course-img').value.trim() || "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=800&q=80",
+                desc: document.getElementById('course-desc').value.trim(),
+                learn: learnRaw ? learnRaw.split('\n').map(l => l.trim()).filter(Boolean) : ["Formação prática KASU Digital"]
+            };
+
+            if (db) {
+                if (editId) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'courses', editId), courseData, { merge: true });
+                } else {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'courses'), courseData);
+                }
+            }
+            e.target.reset();
+            document.getElementById('edit-course-id').value = '';
+            showToast("Curso guardado com sucesso!");
+        });
+
+        window.editCourse = function(id) {
+            const c = appState.courses.find(item => item.id === id);
+            if (!c) return;
+            document.getElementById('edit-course-id').value = c.id;
+            document.getElementById('course-title').value = c.title;
+            document.getElementById('course-level').value = c.level;
+            document.getElementById('course-status').value = c.status;
+            document.getElementById('course-price').value = c.price || '';
+            document.getElementById('course-img').value = c.img || '';
+            document.getElementById('course-desc').value = c.desc || '';
+            document.getElementById('course-learn').value = (c.learn || []).join('\n');
+        };
+
+        window.deleteCourse = async function(id) {
+            if (!appState.isAdminAuthenticated || !db) return;
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'courses', id));
+            showToast("Curso eliminado.");
+        };
+
+        // ==================== ADMIN CRUD: SERVICES & SETTINGS ====================
+        document.getElementById('admin-service-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!appState.isAdminAuthenticated || !db) return;
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'services'), {
+                title: document.getElementById('serv-title').value.trim(),
+                icon: document.getElementById('serv-icon').value.trim() || "briefcase",
+                desc: document.getElementById('serv-desc').value.trim()
+            });
+            e.target.reset();
+            showToast("Serviço adicionado!");
+        });
+
+        window.deleteService = async function(id) {
+            if (!appState.isAdminAuthenticated || !db) return;
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'services', id));
+            showToast("Serviço removido.");
+        };
+
+        function populateSettingsForm() {
+            const s = appState.settings;
+            document.getElementById('set-whatsapp').value = s.whatsapp || "258864891579";
+            document.getElementById('set-email').value = s.email || "";
+            document.getElementById('set-instagram').value = s.instagram || "";
+            document.getElementById('set-facebook').value = s.facebook || "";
+            document.getElementById('set-tiktok').value = s.tiktok || "";
+            document.getElementById('set-hero-title').value = s.heroTitle || "";
+            document.getElementById('set-hero-subtitle').value = s.heroSubtitle || "";
+            document.getElementById('set-payment-gateway').value = s.paymentGateway || "";
+        }
+
+        document.getElementById('admin-settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!appState.isAdminAuthenticated) return;
+
+            const updatedSettings = {
+                whatsapp: document.getElementById('set-whatsapp').value.trim(),
+                email: document.getElementById('set-email').value.trim(),
+                instagram: document.getElementById('set-instagram').value.trim(),
+                facebook: document.getElementById('set-facebook').value.trim(),
+                tiktok: document.getElementById('set-tiktok').value.trim(),
+                heroTitle: document.getElementById('set-hero-title').value.trim(),
+                heroSubtitle: document.getElementById('set-hero-subtitle').value.trim(),
+                paymentGateway: document.getElementById('set-payment-gateway').value.trim()
+            };
+
+            appState.settings = { ...appState.settings, ...updatedSettings };
+            applySettingsToDOM();
+
+            if (db) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'main'), updatedSettings, { merge: true });
+            }
+            showToast("Configurações da KASU Digital atualizadas!");
+        });
+
+        // ==================== RENDER ADMIN LISTS ====================
+        function renderAdminLists() {
+            // Products list
+            document.getElementById('admin-products-list').innerHTML = appState.products.map(p => `
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-bold text-white">${p.title} <span class="text-xs font-normal text-kasu-gold">(${p.category})</span></p>
+                        <p class="text-xs text-slate-400">${p.access === 'free' ? 'Gratuito' : formatCurrency(p.price)} • ${p.published !== false ? 'Publicado' : 'Oculto'}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="editProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-white hover:bg-kasu-emerald">Editar</button>
+                        <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-xs text-red-400 hover:bg-red-500/30">Apagar</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Courses list
+            document.getElementById('admin-courses-list').innerHTML = appState.courses.map(c => `
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-bold text-white">${c.title}</p>
+                        <p class="text-xs text-kasu-emerald">${c.status} • Nível ${c.level}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="editCourse('${c.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-white hover:bg-kasu-emerald">Editar</button>
+                        <button onclick="deleteCourse('${c.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-xs text-red-400 hover:bg-red-500/30">Apagar</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Services list
+            document.getElementById('admin-services-list').innerHTML = appState.services.map(s => `
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
+                    <p class="text-sm font-semibold text-white">${s.title}</p>
+                    <button onclick="deleteService('${s.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-xs text-red-400">Remover</button>
+                </div>
+            `).join('');
+
+            renderAdminOrders();
+            renderAdminMessages();
+        }
+
+        function renderAdminOrders() {
+            const el = document.getElementById('admin-orders-list');
+            if (appState.orders.length === 0) {
+                el.innerHTML = `<p class="text-xs text-slate-500">Ainda não existem pedidos registados nesta sessão.</p>`;
+                return;
+            }
+            el.innerHTML = appState.orders.map(o => `
+                <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs flex justify-between items-center">
+                    <div>
+                        <span class="font-bold text-white">${o.itemName}</span>
+                        <span class="text-slate-400"> (${o.itemType})</span>
+                    </div>
+                    <span class="text-kasu-gold font-semibold">${o.price}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminMessages() {
+            const el = document.getElementById('admin-messages-list');
+            if (appState.messages.length === 0) {
+                el.innerHTML = `<p class="text-xs text-slate-500">Nenhuma mensagem recebida.</p>`;
+                return;
+            }
+            el.innerHTML = appState.messages.map(m => `
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1 text-xs">
+                    <div class="flex justify-between">
+                        <span class="font-bold text-white">${m.name}</span>
+                        <span class="text-kasu-emerald">${m.email}</span>
+                    </div>
+                    <p class="text-slate-300">${m.message}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==================== MOBILE MENU & SCROLL REVEAL ====================
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        function renderAll() {
+            applySettingsToDOM();
+            renderHighlights();
+            renderServices();
+            renderCourses();
+            renderProducts();
+            lucide.createIcons();
+            initScrollReveal();
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
